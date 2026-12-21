@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Рейтнуть калл</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#c69c72">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Рейтнуть калл">
+<meta name="claude:search" content="Шуточное мобильное приложение для оценки какашек по фото. Нажимаешь кнопку, фотографируешь, получаешь рейтинг от 0 до 10 по консистенции, форме, объёму и состоянию. Есть галерея сохранённых оценок, профиль с ником и аватаркой и вкладка создателей. Светло-коричневый дизайн с мультяшным маскотом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3e6d6,#2a1f17);--card:light-dark(#fbf4ea,#3a2b20);--ink:light-dark(#3b2516,#f5e9dc);--soft:light-dark(#8a6a52,#c9ad94);--br:light-dark(#c69c72,#b8875c);--deep:light-dark(#7a4e2d,#e0b48a);--acc:#e86a4a;--line:light-dark(#e6d3bd,#4a382a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip;min-height:100dvh}
+h1,h2{margin:0;line-height:1.05;font-weight:800}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.app{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 96px)}
+.view{display:none}.view.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.home{text-align:center;padding-top:8px}
+.home h1{font-size:44px;color:var(--deep)}
+.home p{color:var(--soft);margin:8px 0 0}
+.mascot{width:min(62vw,250px);margin:18px auto 6px;display:block;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.big{display:block;width:100%;margin-top:22px;padding:20px;border-radius:24px;background:var(--deep);color:#fff8ef;font-size:22px;font-weight:800;box-shadow:0 8px 0 light-dark(#5a3820,#9c7550)}
+.big:active{transform:translateY(5px);box-shadow:0 3px 0 light-dark(#5a3820,#9c7550)}
+:root:not([data-theme=light]) .big{color:light-dark(#fff8ef,#2a1f17)}
+.hello{margin-top:16px;color:var(--soft);font-size:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.stat{background:var(--card);border-radius:18px;padding:14px}
+.stat b{display:block;font-size:28px;color:var(--deep)}
+.stat span{font-size:13px;color:var(--soft)}
+</style>
+<section class="view on home" id="v-home">
+  <h1>Рейтнуть калл</h1>
+  <p>Наведи камеру — получи честную оценку</p>
+  <svg class="mascot" viewBox="0 0 200 200" aria-label="Маскот — весёлая какашка">
+    <ellipse cx="100" cy="182" rx="70" ry="9" fill="#000" opacity=".12"/>
+    <path d="M30 168c-14 0-20-28 6-34-8-20 10-34 26-30-2-22 22-32 36-22 4-22 30-30 40-18-6 10-2 18 6 22 14 8 12 26 2 32 22 4 26 32 8 36 18 6 14 30-6 30z" fill="#8b5a33"/>
+    <path d="M58 110c10 6 30 8 50 2M42 136c22 10 62 12 96 2M40 164c30 6 80 6 112-2" stroke="#6f4424" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M66 108l26 10M112 116l24-14" stroke="#2a1a10" stroke-width="5" stroke-linecap="round"/>
+    <path d="M68 128q13-9 26 0q-13 7-26 0z" fill="#fff" stroke="#2a1a10" stroke-width="3"/><path d="M108 128q13-11 26 0q-13 7-26 0z" fill="#fff" stroke="#2a1a10" stroke-width="3"/>
+    <circle cx="88" cy="128" r="3.5" fill="#2a1a10"/><circle cx="128" cy="127" r="3.5" fill="#2a1a10"/>
+    <path d="M60 142q42 34 86-6q-44 14-86 6z" fill="#fff" stroke="#2a1a10" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M76 146l2 10M92 148v12M108 147l-1 12M124 143l-3 11" stroke="#2a1a10" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="58" cy="134" r="7" fill="#f2a07f" opacity=".7"/><circle cx="148" cy="132" r="7" fill="#f2a07f" opacity=".7"/>
+  </svg>
+  <label class="big" for="cam" role="button" tabindex="0" id="rateBtn">📷 Рейтнуть калл</label>
+  <input id="cam" type="file" accept="image/*" capture="environment" hidden>
+  <div class="hello" id="hello"></div>
+  <div class="stats">
+    <div class="stat"><b id="sCount">0</b><span>оценено</span></div>
+    <div class="stat"><b id="sBest">—</b><span>лучший рейтинг</span></div>
+  </div>
+</section>
+
+<style>
+.scan{text-align:center}
+.shot{position:relative;border-radius:24px;overflow:hidden;background:#000;aspect-ratio:3/4;margin-top:12px}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.beam{position:absolute;left:0;right:0;height:4px;background:var(--acc);box-shadow:0 0 18px 6px #e86a4a88;top:0;animation:beam 1.2s ease-in-out infinite alternate}
+@keyframes beam{to{top:calc(100% - 4px)}}
+.corner{position:absolute;inset:14px;border:3px dashed #fff8;border-radius:16px}
+.scan h2{font-size:26px;margin-top:16px;color:var(--deep)}
+.scan p{color:var(--soft);margin:6px 0 0;min-height:24px}
+.res{margin-top:14px}
+.score{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-top:-34px;position:relative}
+.score b{font-size:64px;font-weight:800;background:var(--deep);color:#fff8ef;padding:4px 22px;border-radius:22px;line-height:1.1}
+.score span{font-size:22px;color:var(--soft);font-weight:700}
+.verdict{text-align:center;font-size:20px;font-weight:700;margin:10px 0 14px}
+.rows{background:var(--card);border-radius:20px;padding:14px 16px}
+.row{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.6em;align-items:center;gap:10px;padding:7px 0;font-size:15px}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--br);border-radius:6px;width:0;transition:width .8s ease}
+.row b{text-align:end}
+.note{font-size:14px;color:var(--soft);margin-top:10px;text-align:center}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn{border-radius:16px;padding:12px;font-weight:700;background:var(--card)}
+.btn.main{background:var(--deep);color:#fff8ef}
+</style>
+<section class="view scan" id="v-scan">
+  <div class="shot"><img id="shotImg" alt="Снимок"><div class="corner"></div><div class="beam" id="beam"></div></div>
+  <div id="scanText"><h2>Анализирую…</h2><p id="scanMsg"></p></div>
+  <div class="res" id="res" hidden>
+    <div class="score"><b id="total">0</b><span>/10</span></div>
+    <div class="verdict" id="verdict"></div>
+    <div class="rows" id="rows"></div>
+    <div class="note">Оценка шуточная, ИИ-калловед старается как может</div>
+    <div class="btns"><button class="btn" id="again">Ещё раз</button><button class="btn main" id="save">В галерею</button></div>
+  </div>
+</section>
+
+<style>
+.head{font-size:34px;color:var(--deep);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{background:var(--card);border-radius:18px;overflow:hidden;position:relative;text-align:start;padding:0}
+.item img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.item .tag{position:absolute;top:8px;left:8px;background:var(--deep);color:#fff8ef;font-weight:800;padding:2px 10px;border-radius:10px;font-size:15px}
+.item .meta{padding:8px 10px;font-size:13px;color:var(--soft)}
+.empty{text-align:center;color:var(--soft);padding:40px 10px}
+.empty svg{width:110px;opacity:.6}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:20;padding:16px}
+.modal.on{display:flex}
+.sheet{background:var(--bg);border-radius:24px;max-width:520px;width:100%;max-height:92dvh;overflow:auto;padding:16px}
+.sheet img{width:100%;border-radius:18px;display:block}
+</style>
+<section class="view" id="v-gal">
+  <h2 class="head">Галерея</h2>
+  <div class="grid" id="grid"></div>
+</section>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<style>
+.prof{text-align:center}
+.ava{width:132px;height:132px;border-radius:50%;margin:6px auto 0;background:var(--br);display:grid;place-items:center;overflow:hidden;border:5px solid var(--card);cursor:pointer;position:relative}
+.ava img{width:100%;height:100%;object-fit:cover}
+.ava svg{width:80%}
+.pick{display:inline-block;margin-top:10px;color:var(--deep);font-weight:700;cursor:pointer;padding:10px}
+.field{background:var(--card);border-radius:20px;padding:16px;margin-top:12px;text-align:start}
+.field label{font-size:14px;color:var(--soft)}
+.field input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:6px}
+.ok{color:var(--deep);font-size:14px;min-height:22px;margin-top:6px}
+.hist{margin-top:18px;text-align:start}
+.hist h3{font-size:22px;margin:0 0 10px;color:var(--deep)}
+.hr{display:grid;grid-template-columns:2.2em 56px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:18px;padding:8px 14px 8px 10px;margin-bottom:8px;width:100%;text-align:start}
+.hr .pl{font-weight:800;font-size:18px;color:var(--soft);text-align:center}
+.hr img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.hr .vd{font-weight:700;font-size:15px}
+.hr .dt{font-size:13px;color:var(--soft)}
+.hr .sc{font-weight:800;font-size:20px;background:var(--deep);color:#fff8ef;padding:2px 10px;border-radius:10px}
+.hr.top{outline:3px solid #e0a83a}
+</style>
+<section class="view prof" id="v-prof">
+  <h2 class="head">Профиль</h2>
+  <label class="ava" for="avaIn" id="ava" aria-label="Выбрать аватарку"></label>
+  <input id="avaIn" type="file" accept="image/*" hidden>
+  <div><label class="pick" for="avaIn">Выбрать аватарку из галереи</label></div>
+  <div class="field">
+    <label for="nick">Твой ник</label>
+    <input id="nick" maxlength="24" placeholder="Например, Калловед3000" autocomplete="off">
+    <div class="ok" id="nickOk"></div>
+  </div>
+  <div class="hist"><h3>История рейтов</h3><div id="hist"></div></div>
+</section>
+
+<style>
+.cr{display:grid;gap:12px}
+.person{background:var(--card);border-radius:22px;padding:18px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center}
+.pa{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:800;color:#fff8ef}
+.person h3{margin:0;font-size:21px}
+.person p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.foot{text-align:center;color:var(--soft);font-size:13px;margin-top:20px}
+</style>
+<section class="view" id="v-cr">
+  <h2 class="head">Создатели</h2>
+  <div class="cr">
+    <div class="person"><div class="pa" style="background:#d97757">C</div><div><h3>Клод</h3><p>Код, дизайн и ИИ-калловедение</p></div></div>
+    <div class="person"><div class="pa" style="background:#7a4e2d">Г</div><div><h3>Гоша Перкосет</h3><p>Идея, вдохновение и главный тестировщик</p></div></div>
+  </div>
+  <p class="foot">Рейтнуть калл · версия 1.0 · сделано с любовью 💩</p>
+</section>
+
+</div>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);z-index:10}
+nav button{background:none;display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--soft);padding:6px 0;border-radius:14px}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--deep);font-weight:700;background:var(--bg)}
+</style>
+<nav id="nav">
+  <button data-v="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Главная</button>
+  <button data-v="gal"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 16l-5-5-9 10"/></svg>Галерея</button>
+  <button data-v="prof"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Профиль</button>
+  <button data-v="cr"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Создатели</button>
+</nav>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+let gal=load('kall.gal',[]);
+let prof=load('kall.prof',{nick:'',ava:''});
+const mascotMini=document.querySelector('.mascot').outerHTML.replace('class="mascot"','');
+
+function show(v){
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v||(v==='scan'&&b.dataset.v==='home')));
+  if(v==='gal')drawGal();
+  scrollTo(0,0);
+}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+$('rateBtn').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('cam').click()}});
+
+function shrink(file,max,q){
+  return new Promise((ok,no)=>{
+    const img=new Image(),u=URL.createObjectURL(file);
+    img.onload=()=>{
+      const k=Math.min(1,max/Math.max(img.width,img.height));
+      const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+      const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+      ok({url:c.toDataURL('image/jpeg',q),ctx:x,w:c.width,h:c.height});
+    };
+    img.onerror=no;img.src=u;
+  });
+}
+
+const crit=['Консистенция','Форма','Объём','Цвет','Состояние','Презентабельность'];
+function analyze(ctx,w,h){
+  const d=ctx.getImageData(0,0,w,h).data;
+  let n=0,r=0,g=0,b=0,lum=0,lum2=0,edge=0,hash=2166136261,brown=0;
+  for(let i=0;i<d.length;i+=16){
+    const R=d[i],G=d[i+1],B=d[i+2],L=(R*299+G*587+B*114)/1000;
+    r+=R;g+=G;b+=B;lum+=L;lum2+=L*L;n++;
+    if(R>G&&G>B&&R-B>25&&L<170)brown++;
+    if(i>=16){edge+=Math.abs(L-((d[i-16]*299+d[i-15]*587+d[i-14]*114)/1000))}
+    hash=Math.imul(hash^(R>>3)^(G<<2)^(B<<5),16777619)>>>0;
+  }
+  const mean=lum/n,sd=Math.sqrt(Math.max(0,lum2/n-mean*mean)),br=brown/n,ed=edge/n;
+  let s=hash;const rnd=()=>(s=Math.imul(s^(s>>>15),2246822507)>>>0,(s%1000)/1000);
+  const clamp=v=>Math.max(0,Math.min(10,v));
+  const f=[
+    clamp(4+ed/6+rnd()*3),
+    clamp(3+sd/12+rnd()*3.5),
+    clamp(2+br*10+rnd()*4),
+    clamp(3+br*7+(r>g?1.5:0)+rnd()*2.5),
+    clamp(4+(mean>60&&mean<190?2:0)+rnd()*4),
+    clamp(2.5+rnd()*7)
+  ].map(v=>Math.round(v*10)/10);
+  const total=Math.round(f.reduce((a,c)=>a+c,0)/f.length*10)/10;
+  return {f,total};
+}
+const verdicts=[[9,'Легендарный калл. В музей!'],[8,'Образцовый экземпляр 👑'],[7,'Очень достойно'],[6,'Крепкий середнячок'],[5,'Ну такое, бывало и лучше'],[4,'Есть над чем поработать'],[2.5,'Тревожный звоночек'],[0,'Это вообще калл?']];
+const verdictOf=t=>verdicts.find(v=>t>=v[0])[1];
+const msgs=['Определяю консистенцию…','Измеряю форму…','Считаю объём…','Оцениваю состояние…','Сверяюсь с базой каллов…'];
+
+let cur=null,timer=null;
+$('cam').addEventListener('change',async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  let pic;try{pic=await shrink(file,520,.72)}catch(err){return}
+  const an=analyze(pic.ctx,pic.w,pic.h);
+  cur={id:Date.now(),img:pic.url,total:an.total,f:an.f,date:Date.now()};
+  $('shotImg').src=pic.url;$('res').hidden=true;$('scanText').hidden=false;$('beam').hidden=false;
+  show('scan');
+  let i=0;$('scanMsg').textContent=msgs[0];clearInterval(timer);
+  timer=setInterval(()=>{i++;if(i<msgs.length){$('scanMsg').textContent=msgs[i]}else{clearInterval(timer);reveal()}},550);
+});
+function rowsHtml(f){return crit.map((c,i)=>`<div class="row"><span>${c}</span><div class="bar"><i data-w="${f[i]*10}"></i></div><b>${f[i].toFixed(1)}</b></div>`).join('')}
+function fillBars(root){requestAnimationFrame(()=>root.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'))}
+function reveal(){
+  $('scanText').hidden=true;$('beam').hidden=true;$('res').hidden=false;
+  $('total').textContent=cur.total.toFixed(1);$('verdict').textContent=verdictOf(cur.total);
+  $('rows').innerHTML=rowsHtml(cur.f);fillBars($('rows'));
+  $('save').disabled=false;$('save').textContent='В галерею';
+}
+$('again').addEventListener('click',()=>$('cam').click());
+$('save').addEventListener('click',()=>{
+  if(!cur||$('save').disabled)return;
+  gal.unshift(cur);
+  if(!store('kall.gal',gal)){gal.shift();$('save').textContent='Нет места 😢';return}
+  $('save').disabled=true;$('save').textContent='Сохранено ✓';stats();
+});
+
+const fmt=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})+', '+new Date(t).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+function drawGal(){
+  if(!gal.length){$('grid').innerHTML=`<div class="empty" style="grid-column:1/-1">${mascotMini}<p>Тут пока пусто. Иди рейтни первый калл!</p></div>`;return}
+  $('grid').innerHTML=gal.map((g,i)=>`<button class="item" data-i="${i}"><img src="${g.img}" alt="Калл ${i+1}"><span class="tag">${g.total.toFixed(1)}</span><div class="meta">${esc(fmt(g.date))}</div></button>`).join('');
+}
+$('grid').addEventListener('click',e=>{
+  const b=e.target.closest('.item');if(!b)return;const g=gal[+b.dataset.i];
+  $('sheet').innerHTML=`<img src="${g.img}" alt="Калл"><div class="score"><b>${g.total.toFixed(1)}</b><span>/10</span></div><div class="verdict">${esc(verdictOf(g.total))}</div><div class="rows">${rowsHtml(g.f)}</div><div class="btns"><button class="btn" id="del">Удалить</button><button class="btn main" id="close">Закрыть</button></div>`;
+  $('modal').classList.add('on');fillBars($('sheet'));
+  $('close').onclick=()=>$('modal').classList.remove('on');
+  $('del').onclick=()=>{
+    if($('del').dataset.sure){gal=gal.filter(x=>x.id!==g.id);store('kall.gal',gal);$('modal').classList.remove('on');drawGal();stats()}
+    else{$('del').dataset.sure=1;$('del').textContent='Точно удалить?'}
+  };
+});
+$('hist').addEventListener('click',e=>{const b=e.target.closest('.hr');if(!b)return;drawGal();const el=$('grid').querySelector(`[data-i="${gal.findIndex(g=>g.id===+b.dataset.id)}"]`);if(el)el.click()});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('modal').classList.remove('on')});
+
+function drawProf(){
+  $('ava').innerHTML=prof.ava?`<img src="${prof.ava}" alt="Аватарка">`:mascotMini;
+  $('nick').value=prof.nick||'';
+  $('hello').textContent=prof.nick?`Привет, ${prof.nick}! Готов к оценке?`:'Задай себе ник во вкладке «Профиль»';
+}
+$('avaIn').addEventListener('change',async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  try{const p=await shrink(file,240,.8);prof.ava=p.url;store('kall.prof',prof);drawProf();$('nickOk').textContent='Аватарка обновлена ✓'}catch(err){}
+});
+let nt;
+$('nick').addEventListener('input',e=>{
+  prof.nick=e.target.value.trim();clearTimeout(nt);
+  nt=setTimeout(()=>{store('kall.prof',prof);$('nickOk').textContent=prof.nick?'Ник сохранён ✓':'';drawProf()},400);
+});
+
+function stats(){
+  $('sCount').textContent=gal.length;
+  $('sBest').textContent=gal.length?Math.max(...gal.map(g=>g.total)).toFixed(1):'—';
+  const medals=['🥇','🥈','🥉'];
+  $('hist').innerHTML=gal.length?[...gal].sort((a,b)=>b.total-a.total).map((g,i)=>`<button class="hr${i===0?' top':''}" data-id="${g.id}"><span class="pl">${medals[i]||(i+1)}</span><img src="${g.img}" alt=""><div><div class="vd">${esc(verdictOf(g.total))}</div><div class="dt">${esc(fmt(g.date))}</div></div><span class="sc">${g.total.toFixed(1)}</span></button>`).join(''):'<p style="color:var(--soft)">Пока ни одного рейта. Сохрани калл в галерею, и он появится тут.</p>';
+}
+drawProf();stats();
+}
+</script>
+</body>
+</html>
